@@ -38,6 +38,22 @@
                 <button class="btn btn-ghost btn-sm" onclick="window.location.href='index.html'" style="margin-top: 16px;">
                     ← Back to menu
                 </button>
+
+                <details class="network-details">
+                    <summary>Connection trouble? Network / TURN settings</summary>
+                    <div class="network-body">
+                        <p class="network-hint">If strict NAT, mobile network, or VPN blocks direct P2P, add a TURN server (e.g. free at metered.ca).</p>
+                        <input type="text" id="turn-url" class="network-input" placeholder="turn:global.relay.metered.ca:80" autocomplete="off">
+                        <div class="network-row">
+                            <input type="text" id="turn-user" class="network-input" placeholder="Username" autocomplete="off">
+                            <input type="text" id="turn-pass" class="network-input" placeholder="Credential" autocomplete="off">
+                        </div>
+                        <div class="network-actions">
+                            <button type="button" class="btn btn-secondary btn-sm" id="turn-save-btn">Save & reload</button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="turn-clear-btn">Reset</button>
+                        </div>
+                    </div>
+                </details>
             </div>
 
             <!-- Result panel (game over / win) -->
@@ -79,7 +95,7 @@
         </div>
     </div>
 
-    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="js/peerjs.min.js"></script>
     <script src="js/config.js"></script>
     <script src="js/game.js"></script>
     <script src="js/renderer.js"></script>

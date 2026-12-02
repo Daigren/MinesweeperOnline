@@ -70,44 +70,98 @@ function connectToHost() {
         return;
     }
 
+    if (typeof Peer === 'undefined') {
+        setStatus('Network library failed to load. Please refresh the page.');
+        return;
+    }
+
     cleanupPeer();
     clientConnected = false;
     setJoinControlsEnabled(false);
-    setStatus('Connecting...');
+    setStatus('Connecting to signaling server...');
 
     // Create a random peer ID for ourselves
     const myId = 'msw-client-' + Math.random().toString(36).substring(2, 8);
-    myPeer = new Peer(myId, PEER_CONFIG);
+    myPeer = new Peer(myId, getPeerConfig());
+
+    let signalingOpened = false;
+    let iceState = 'new';
+    let hasSrflxOrRelay = false;
+
+    const diagnoseFailure = (fallbackMsg) => {
+        if (!signalingOpened) {
+            return 'Could not reach signaling server (0.peerjs.com). Try disabling VPN or adblocker.';
+        }
+        if (!hasSrflxOrRelay) {
+            return 'WebRTC UDP is blocked. Check VPN, firewall, or browser WebRTC privacy extensions.';
+        }
+        if (iceState === 'checking' || iceState === 'failed' || iceState === 'disconnected') {
+            return 'Direct P2P blocked by strict NAT/firewall. Turn off VPN on both sides, or add a TURN server below.';
+        }
+        return fallbackMsg;
+    };
 
     connectTimeout = setTimeout(() => {
         if (!clientConnected) {
+            const msg = diagnoseFailure('Connection timed out. Check the code and try again.');
             cleanupPeer();
-            setStatus('Connection timed out. Check the code and try again.');
+            setStatus(msg);
             setJoinControlsEnabled(true);
         }
-    }, 15000);
+    }, 25000);
 
     myPeer.on('open', () => {
+        signalingOpened = true;
         setStatus('Looking for room...');
-        hostConn = myPeer.connect('msw-' + code, { reliable: true });
+        hostConn = myPeer.connect('msw-' + code, { serialization: 'json', reliable: true });
+
+        // Attach data listener before 'open' so early welcome packet is never missed
+        hostConn.on('data', handleHostMessage);
+
+        if (hostConn.peerConnection) {
+            hostConn.peerConnection.addEventListener('icecandidate', e => {
+                if (e.candidate) {
+                    const c = e.candidate.candidate || '';
+                    if (e.candidate.type === 'srflx' || e.candidate.type === 'relay' || c.includes('typ srflx') || c.includes('typ relay')) {
+                        hasSrflxOrRelay = true;
+                    }
+                }
+            });
+            hostConn.peerConnection.addEventListener('iceconnectionstatechange', () => {
+                const st = hostConn?.peerConnection?.iceConnectionState;
+                if (st) iceState = st;
+                if (!clientConnected && st === 'failed') {
+                    const msg = diagnoseFailure('Direct P2P connection failed (NAT/firewall).');
+                    cleanupPeer();
+                    setStatus(msg);
+                    setJoinControlsEnabled(true);
+                } else if (clientConnected && (st === 'failed' || st === 'closed')) {
+                    handleHostDisconnect();
+                }
+            });
+        }
+
+        hostConn.on('iceStateChanged', st => {
+            iceState = st;
+            if (!clientConnected && st === 'checking') {
+                setStatus('Establishing P2P connection...');
+            } else if (!clientConnected && st === 'failed') {
+                const msg = diagnoseFailure('Direct P2P connection failed (NAT/firewall).');
+                cleanupPeer();
+                setStatus(msg);
+                setJoinControlsEnabled(true);
+            }
+        });
 
         hostConn.on('open', () => {
             setStatus('Connected. Waiting for host to start...');
-            hostConn.on('data', handleHostMessage);
-            if (hostConn.peerConnection) {
-                hostConn.peerConnection.addEventListener('iceconnectionstatechange', () => {
-                    const st = hostConn?.peerConnection?.iceConnectionState;
-                    if (st === 'failed' || st === 'closed') {
-                        handleHostDisconnect();
-                    }
-                });
-            }
         });
 
         hostConn.on('close', () => {
             if (!clientConnected) {
+                const msg = diagnoseFailure('Connection closed. Check the code and try again.');
                 cleanupPeer();
-                setStatus('Connection closed. Check the code and try again.');
+                setStatus(msg);
                 setJoinControlsEnabled(true);
             } else {
                 handleHostDisconnect();
@@ -116,8 +170,9 @@ function connectToHost() {
 
         hostConn.on('error', () => {
             if (!clientConnected) {
+                const msg = diagnoseFailure('Could not connect. Check the code and try again.');
                 cleanupPeer();
-                setStatus('Could not connect. Check the code and try again.');
+                setStatus(msg);
                 setJoinControlsEnabled(true);
             } else {
                 handleHostDisconnect();
@@ -128,7 +183,9 @@ function connectToHost() {
     myPeer.on('error', err => {
         cleanupPeer();
         if (err.type === 'peer-unavailable') {
-            setStatus('Room not found. Check the code and try again.');
+            setStatus('Room not found. Make sure the host kept their tab open and check the code.');
+        } else if (err.type === 'network' || err.type === 'socket-error' || err.type === 'server-error') {
+            setStatus('Could not reach signaling server (0.peerjs.com). Try disabling VPN or adblocker.');
         } else {
             setStatus('Connection error: ' + err.type);
         }
@@ -322,3 +379,15 @@ function shutdownClient() {
 
 window.addEventListener('pagehide', shutdownClient);
 window.addEventListener('beforeunload', shutdownClient);
+
+initTurnSettingsUI();
+
+const roomParam = new URLSearchParams(window.location.search).get('room');
+if (roomParam) {
+    const cleanCode = roomParam.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+    const input = document.getElementById('room-code-input');
+    if (input && cleanCode.length >= 4) {
+        input.value = cleanCode;
+        connectToHost();
+    }
+}

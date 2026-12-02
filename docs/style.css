@@ -382,6 +382,80 @@ html, body {
     gap: 10px;
 }
 
+.copy-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.network-details {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    text-align: left;
+}
+
+.network-details summary {
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    text-align: center;
+    list-style: none;
+    user-select: none;
+    transition: color 0.15s ease;
+}
+
+.network-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.network-details summary:hover {
+    color: var(--text-secondary);
+}
+
+.network-body {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.network-hint {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.network-input {
+    width: 100%;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+}
+
+.network-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface);
+}
+
+.network-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.network-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 2px;
+}
+
 /* =================== BUTTONS =================== */
 .btn {
     display: inline-flex;

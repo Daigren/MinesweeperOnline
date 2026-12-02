@@ -78,22 +78,38 @@ function updateLobbyPlayers() {
     updatePlayerIndicators(allPlayers);
 }
 
-function copyRoomCode() {
-    if (!roomCode) return;
-    navigator.clipboard.writeText(roomCode).catch(() => {
-        // Fallback
+function copyToClipboard(text, btnId, resetLabel) {
+    navigator.clipboard.writeText(text).catch(() => {
         const ta = document.createElement('textarea');
-        ta.value = roomCode;
+        ta.value = text;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
     });
-    const btn = document.getElementById('copy-btn');
+    const btn = document.getElementById(btnId);
     if (btn) {
         btn.textContent = 'Copied';
-        setTimeout(() => { btn.textContent = 'Copy code'; }, 2000);
+        setTimeout(() => { btn.textContent = resetLabel; }, 2000);
     }
+}
+
+function copyRoomCode() {
+    if (!roomCode) return;
+    copyToClipboard(roomCode, 'copy-btn', 'Copy code');
+}
+
+function copyInviteLink() {
+    if (!roomCode) return;
+    const url = new URL('join.html', window.location.href);
+    url.searchParams.set('room', roomCode);
+    const turn = getSavedTurnConfig();
+    if (turn && turn.urls) {
+        url.searchParams.set('turn', turn.urls);
+        if (turn.username) url.searchParams.set('user', turn.username);
+        if (turn.credential) url.searchParams.set('pass', turn.credential);
+    }
+    copyToClipboard(url.toString(), 'copy-link-btn', 'Copy link');
 }
 
 /* ==================================================
@@ -101,23 +117,39 @@ function copyRoomCode() {
    ================================================== */
 
 function initHost(retryCount = 0) {
+    if (typeof Peer === 'undefined') {
+        setStatus('Network library failed to load. Please refresh the page.');
+        return;
+    }
+
     const code = generateRoomCode(6);
     roomCode = code;
 
-    setStatus('Connecting to network...');
+    setStatus('Connecting to signaling server...');
 
-    myPeer = new Peer('msw-' + code, PEER_CONFIG);
+    myPeer = new Peer('msw-' + code, getPeerConfig());
 
     myPeer.on('open', id => {
         // Show room section
         document.getElementById('room-section').style.display = 'block';
         document.getElementById('room-code-display').textContent = code;
-        setStatus('Share this code with friends. Start when everyone is ready.');
+        setStatus('Share this code or invite link with friends.');
         const titleEl = document.getElementById('overlay-title');
         if (titleEl) {
             titleEl.textContent = 'Waiting for players';
         }
         updateLobbyPlayers();
+    });
+
+    myPeer.on('disconnected', () => {
+        if (waitingForPlayers && myPeer && !myPeer.destroyed) {
+            setStatus('Signaling disconnected. Reconnecting...');
+            setTimeout(() => {
+                if (myPeer && myPeer.disconnected && !myPeer.destroyed) {
+                    try { myPeer.reconnect(); } catch (e) {}
+                }
+            }, 1000);
+        }
     });
 
     myPeer.on('connection', conn => {
@@ -135,6 +167,15 @@ function initHost(retryCount = 0) {
 
         const playerName = PLAYER_NAMES[playerIdx];
         pendingConns.set(conn.peer, playerIdx);
+
+        conn.on('iceStateChanged', state => {
+            if (state === 'failed') {
+                pendingConns.delete(conn.peer);
+                if (!clientConns.has(conn.peer) && waitingForPlayers) {
+                    setStatus('A player could not establish P2P (strict NAT/VPN). Turn off VPN or add TURN below.');
+                }
+            }
+        });
 
         conn.on('open', () => {
             pendingConns.delete(conn.peer);
@@ -182,6 +223,8 @@ function initHost(retryCount = 0) {
         }
         if (err.type === 'unavailable-id') {
             setStatus('Room code conflict — please refresh to try again.');
+        } else if (err.type === 'network' || err.type === 'socket-error' || err.type === 'server-error') {
+            setStatus('Could not reach signaling server (0.peerjs.com). Check connection or VPN.');
         } else {
             setStatus('Connection error: ' + err.type);
         }
@@ -405,4 +448,5 @@ window.addEventListener('beforeunload', shutdownHost);
    BOOT
    ================================================== */
 
+initTurnSettingsUI();
 initHost();

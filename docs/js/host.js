@@ -91,8 +91,8 @@ function copyRoomCode() {
     });
     const btn = document.getElementById('copy-btn');
     if (btn) {
-        btn.textContent = 'COPIED';
-        setTimeout(() => { btn.textContent = 'COPY CODE'; }, 2000);
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = 'Copy code'; }, 2000);
     }
 }
 
@@ -104,7 +104,7 @@ function initHost(retryCount = 0) {
     const code = generateRoomCode(6);
     roomCode = code;
 
-    setStatus('CONNECTING TO NETWORK...');
+    setStatus('Connecting to network...');
 
     myPeer = new Peer('msw-' + code, PEER_CONFIG);
 
@@ -112,10 +112,10 @@ function initHost(retryCount = 0) {
         // Show room section
         document.getElementById('room-section').style.display = 'block';
         document.getElementById('room-code-display').textContent = code;
-        setStatus('SHARE ROOM CODE WITH FRIENDS. START WHEN READY.');
+        setStatus('Share this code with friends. Start when everyone is ready.');
         const titleEl = document.getElementById('overlay-title');
         if (titleEl) {
-            titleEl.textContent = 'AWAITING PLAYERS';
+            titleEl.textContent = 'Waiting for players';
         }
         updateLobbyPlayers();
     });

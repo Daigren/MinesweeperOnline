@@ -184,19 +184,19 @@ function showResultScreen(won, timeSeconds) {
 
     if (won) {
         if (title) {
-            title.textContent = 'MISSION ACCOMPLISHED';
-            title.style.color = '#fcee0a';
+            title.textContent = 'You won!';
+            title.style.color = '#16a34a';
         }
-        if (sub) sub.textContent = `All hazards cleared in ${timeSeconds} seconds.`;
+        if (sub) sub.textContent = `Cleared all mines in ${timeSeconds}s.`;
         document.querySelector('.canvas-wrapper')?.classList.add('win-glow');
     } else {
         if (title) {
-            title.textContent = 'FLATLINED';
-            title.style.color = '#ff003c';
+            title.textContent = 'Game over';
+            title.style.color = '#dc2626';
         }
-        if (sub) sub.textContent = `Detonation triggered after ${timeSeconds} seconds.`;
+        if (sub) sub.textContent = `Hit a mine after ${timeSeconds}s.`;
         document.querySelector('.canvas-wrapper')?.classList.add('shake');
-        setTimeout(() => document.querySelector('.canvas-wrapper')?.classList.remove('shake'), 500);
+        setTimeout(() => document.querySelector('.canvas-wrapper')?.classList.remove('shake'), 400);
     }
 }
 
@@ -220,8 +220,7 @@ function updatePlayerIndicators(players) {
         const dot = document.createElement('div');
         dot.className = 'player-dot';
         dot.style.background = color;
-        dot.style.color = color;
-        dot.style.boxShadow = `0 0 8px ${color}`;
+        dot.title = (p && p.name) || PLAYER_NAMES[colorIdx] || 'Player';
         el.appendChild(dot);
     });
 }

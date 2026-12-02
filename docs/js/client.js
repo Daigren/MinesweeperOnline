@@ -66,14 +66,14 @@ function connectToHost() {
     const code = input ? input.value.trim().toUpperCase() : '';
 
     if (code.length < 4) {
-        setStatus('PLEASE ENTER A VALID ROOM CODE.');
+        setStatus('Please enter a valid room code.');
         return;
     }
 
     cleanupPeer();
     clientConnected = false;
     setJoinControlsEnabled(false);
-    setStatus('CONNECTING TO NETWORK...');
+    setStatus('Connecting...');
 
     // Create a random peer ID for ourselves
     const myId = 'msw-client-' + Math.random().toString(36).substring(2, 8);
@@ -82,17 +82,17 @@ function connectToHost() {
     connectTimeout = setTimeout(() => {
         if (!clientConnected) {
             cleanupPeer();
-            setStatus('CONNECTION TIMED OUT. CHECK ROOM CODE AND RETRY.');
+            setStatus('Connection timed out. Check the code and try again.');
             setJoinControlsEnabled(true);
         }
     }, 15000);
 
     myPeer.on('open', () => {
-        setStatus('SEARCHING FOR ROOM...');
+        setStatus('Looking for room...');
         hostConn = myPeer.connect('msw-' + code, { reliable: true });
 
         hostConn.on('open', () => {
-            setStatus('CONNECTED. WAITING FOR HOST TO START...');
+            setStatus('Connected. Waiting for host to start...');
             hostConn.on('data', handleHostMessage);
             if (hostConn.peerConnection) {
                 hostConn.peerConnection.addEventListener('iceconnectionstatechange', () => {
@@ -107,7 +107,7 @@ function connectToHost() {
         hostConn.on('close', () => {
             if (!clientConnected) {
                 cleanupPeer();
-                setStatus('CONNECTION CLOSED. CHECK ROOM CODE AND RETRY.');
+                setStatus('Connection closed. Check the code and try again.');
                 setJoinControlsEnabled(true);
             } else {
                 handleHostDisconnect();
@@ -117,7 +117,7 @@ function connectToHost() {
         hostConn.on('error', () => {
             if (!clientConnected) {
                 cleanupPeer();
-                setStatus('COULD NOT CONNECT. CHECK ROOM CODE AND RETRY.');
+                setStatus('Could not connect. Check the code and try again.');
                 setJoinControlsEnabled(true);
             } else {
                 handleHostDisconnect();
@@ -128,9 +128,9 @@ function connectToHost() {
     myPeer.on('error', err => {
         cleanupPeer();
         if (err.type === 'peer-unavailable') {
-            setStatus('ROOM NOT FOUND. CHECK CODE AND RETRY.');
+            setStatus('Room not found. Check the code and try again.');
         } else {
-            setStatus('CONNECTION ERROR: ' + err.type);
+            setStatus('Connection error: ' + err.type);
         }
         setJoinControlsEnabled(true);
     });
@@ -147,13 +147,13 @@ function handleHostMessage(data) {
             myPlayerIdx = data.idx;
             clientConnected = true;
             updatePlayerIndicators(data.players || []);
-            setStatus(`CONNECTED AS ${PLAYER_NAMES[myPlayerIdx]}. WAITING FOR HOST TO START...`);
+            setStatus(`Connected as ${PLAYER_NAMES[myPlayerIdx]}. Waiting for host to start...`);
             break;
 
         case 'reject':
             clientConnected = false;
             cleanupPeer();
-            setStatus(data.reason === 'full' ? 'ROOM IS FULL (MAX 4 PLAYERS).' : 'GAME ALREADY IN PROGRESS.');
+            setStatus(data.reason === 'full' ? 'Room is full (max 4 players).' : 'Game is already in progress.');
             setJoinControlsEnabled(true);
             break;
 
@@ -230,7 +230,7 @@ function handleHostDisconnect() {
     if (!clientConnected) return;
     clientConnected = false;
     cleanupPeer();
-    setStatus('HOST DISCONNECTED. THE GAME HAS ENDED.');
+    setStatus('Host disconnected. The game has ended.');
     // Show overlay
     const ov = document.getElementById('overlay');
     if (ov) ov.style.display = 'flex';
@@ -243,8 +243,8 @@ function handleHostDisconnect() {
         if (icon) icon.style.display = 'none';
         const title = document.getElementById('result-title');
         if (title) {
-            title.textContent = 'DISCONNECTED';
-            title.style.color = '#ff003c';
+            title.textContent = 'Disconnected';
+            title.style.color = '#dc2626';
         }
         const sub = document.getElementById('result-subtitle');
         if (sub) sub.textContent = 'The host left the game.';

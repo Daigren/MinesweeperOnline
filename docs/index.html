@@ -3,68 +3,59 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Cyberpunk Co-op Minesweeper — real-time multiplayer for up to 4 players.">
-    <title>CYBERPUNK // CO-OP MINESWEEPER</title>
+    <meta name="description" content="Co-op Minesweeper — minimalist peer-to-peer multiplayer Minesweeper for up to 4 players.">
+    <title>Co-op Minesweeper</title>
     <link rel="icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="menu-page">
     <main class="menu-main">
         <div class="menu-container">
-            <div class="logo-section">
-                <div class="top-tag">// NIGHT CITY PROTOCOL</div>
-                <h1 class="logo-title">CYBER<span class="yellow-part">PUNK</span></h1>
-                <div class="logo-sub-wrapper">
-                    <span class="logo-subtitle">MINESWEEPER</span>
-                    <span class="badge-sub">CO-OP</span>
+            <header class="logo-section">
+                <div class="logo-mark" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/>
+                    </svg>
                 </div>
-                <p class="logo-desc">Multiplayer peer-to-peer Minesweeper for up to 4 players</p>
-            </div>
+                <h1 class="logo-title">Co-op Minesweeper</h1>
+                <p class="logo-desc">Play classic Minesweeper together — up to 4 players, directly in your browser.</p>
+            </header>
 
             <div class="menu-cards">
                 <a href="create.html" class="menu-card" id="create-card">
-                    <div class="card-header">
-                        <span class="card-num">// 01</span>
-                        <span class="card-tag">HOST</span>
+                    <div class="card-content">
+                        <div class="card-top">
+                            <h2 class="card-title">Create game</h2>
+                            <span class="card-tag">Host</span>
+                        </div>
+                        <p class="card-desc">Start a new room and share a 6-character code with friends</p>
                     </div>
-                    <div class="card-body">
-                        <h2 class="card-title">CREATE GAME</h2>
-                        <p class="card-desc">Start a new room and invite your friends with a room code</p>
-                    </div>
-                    <div class="card-footer">
-                        <span class="card-action">START <span>→</span></span>
-                    </div>
+                    <span class="card-arrow" aria-hidden="true">→</span>
                 </a>
 
                 <a href="join.html" class="menu-card" id="join-card">
-                    <div class="card-header">
-                        <span class="card-num">// 02</span>
-                        <span class="card-tag">CLIENT</span>
+                    <div class="card-content">
+                        <div class="card-top">
+                            <h2 class="card-title">Join game</h2>
+                            <span class="card-tag">Guest</span>
+                        </div>
+                        <p class="card-desc">Enter a room code to connect to an existing game</p>
                     </div>
-                    <div class="card-body">
-                        <h2 class="card-title">JOIN GAME</h2>
-                        <p class="card-desc">Enter an active room code to connect to an existing game</p>
-                    </div>
-                    <div class="card-footer">
-                        <span class="card-action">CONNECT <span>→</span></span>
-                    </div>
+                    <span class="card-arrow" aria-hidden="true">→</span>
                 </a>
             </div>
 
-            <div class="menu-footer">
-                <div class="tech-specs">
-                    <span class="spec-tag">P2P WEBRTC</span>
-                    <span class="spec-tag">ZERO-SERVER</span>
-                    <span class="spec-tag">4 PLAYERS MAX</span>
-                </div>
+            <footer class="menu-footer">
                 <p class="footer-links">
-                    POWERED BY <a href="https://peerjs.com" target="_blank" rel="noopener">PEERJS</a> · 
-                    <a href="https://github.com/Daigren/MinesweeperOnline" target="_blank" rel="noopener">GITHUB</a>
+                    Peer-to-peer via <a href="https://peerjs.com" target="_blank" rel="noopener">PeerJS</a>
+                    <span>·</span>
+                    <a href="https://github.com/Daigren/MinesweeperOnline" target="_blank" rel="noopener">GitHub</a>
                 </p>
-            </div>
+            </footer>
         </div>
     </main>
 </body>

@@ -12,9 +12,9 @@ const SAFE_CELLS = TOTAL_CELLS - BOMB_COUNT; // 381
 const CANVAS_W = COLS * CELL;    // 960
 const CANVAS_H = ROWS * CELL;    // 512
 
-// Cyberpunk 2077 Palette
-const PLAYER_COLORS = ['#fcee0a', '#00f0ff', '#ff003c', '#9d4edd'];
-const PLAYER_NAMES  = ['HOST', 'PLAYER 2', 'PLAYER 3', 'PLAYER 4'];
+// Calm accessible player palette
+const PLAYER_COLORS = ['#2563eb', '#059669', '#d97706', '#7c3aed'];
+const PLAYER_NAMES  = ['Host', 'Player 2', 'Player 3', 'Player 4'];
 
 const MAX_PLAYERS = 4;
 

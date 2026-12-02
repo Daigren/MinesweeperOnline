@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Join an existing co-op Minesweeper game using a room code.">
-    <title>JOIN GAME // CYBERPUNK CO-OP</title>
+    <title>Join Game — Co-op Minesweeper</title>
     <link rel="icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="game-page">
@@ -17,36 +17,36 @@
         <div class="overlay-box">
             <div id="join-panel">
                 <div id="overlay-icon" style="display:none;"></div>
-                <h2>JOIN GAME</h2>
-                <p id="overlay-status" class="overlay-status">ENTER ROOM CODE TO CONNECT</p>
+                <h2>Join game</h2>
+                <p id="overlay-status" class="overlay-status">Enter a 6-character room code to connect.</p>
 
                 <div id="input-section" class="join-input-section">
                     <input
                         type="text"
                         id="room-code-input"
                         class="room-code-input"
-                        placeholder="CODE"
+                        placeholder="XXXXXX"
                         maxlength="6"
                         autocomplete="off"
                         spellcheck="false"
                     />
                     <button class="btn btn-primary" id="connect-btn" onclick="connectToHost()">
-                        CONNECT →
+                        Connect
                     </button>
                 </div>
 
-                <button class="btn btn-ghost btn-sm" onclick="window.location.href='index.html'" style="margin-top: 20px;">
-                    ← BACK TO MENU
+                <button class="btn btn-ghost btn-sm" onclick="window.location.href='index.html'" style="margin-top: 16px;">
+                    ← Back to menu
                 </button>
             </div>
 
             <!-- Result panel (game over / win) -->
             <div id="result-panel" style="display:none;">
                 <div id="result-icon" style="display:none;"></div>
-                <h2 id="result-title">FLATLINED</h2>
+                <h2 id="result-title">Game over</h2>
                 <p id="result-subtitle" class="overlay-status"></p>
                 <div class="result-actions">
-                    <button class="btn btn-ghost" onclick="window.location.href='index.html'">LEAVE</button>
+                    <button class="btn btn-ghost" onclick="window.location.href='index.html'">Leave</button>
                 </div>
             </div>
         </div>
@@ -54,24 +54,24 @@
 
     <!-- Game UI -->
     <div id="game-ui" class="game-ui" style="display:none;">
-        <div class="game-header">
+        <header class="game-header">
             <div class="header-left">
-                <button class="btn btn-ghost btn-sm" onclick="window.location.href='index.html'">← LEAVE</button>
+                <button class="btn btn-ghost btn-sm" onclick="window.location.href='index.html'">← Leave</button>
             </div>
             <div class="header-stats">
                 <div class="stat-box">
-                    <span class="stat-label">MINES</span>
+                    <span class="stat-label">Mines</span>
                     <span class="stat-value" id="flags-display">99</span>
                 </div>
                 <div class="stat-box">
-                    <span class="stat-label">TIME</span>
+                    <span class="stat-label">Time</span>
                     <span class="stat-value" id="timer-display">000</span>
                 </div>
             </div>
             <div class="header-right">
                 <div class="player-indicators" id="player-indicators"></div>
             </div>
-        </div>
+        </header>
 
         <div class="canvas-wrapper">
             <canvas id="game-canvas"></canvas>

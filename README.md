@@ -20,7 +20,7 @@ Then share your GitHub Pages URL with friends!
 - **Up to 4 players** simultaneously
 - **Real-time cursor tracking** — see where everyone is hovering
 - **No server needed** — uses [PeerJS](https://peerjs.com) (free public relay)
-- **Premium dark UI** — designed to look great
+- **Clean minimalist UI** — calm light palette and crisp vector board
 - **GitHub Pages ready** — 100% static files
 
 ## 🏗️ Tech Stack

@@ -1,0 +1,786 @@
+/* ====================================================
+   CYBERPUNK 2077 THEME (CYBERPUNK.NET)
+   Authentic industrial aesthetic: high-contrast yellow & black,
+   bold condensed typography, geometric chamfers, zero stickers.
+   ==================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+    /* Signature Cyberpunk 2077 Palette */
+    --cp-yellow: #fcee0a;
+    --cp-yellow-dim: rgba(252, 238, 10, 0.15);
+    --cp-yellow-glow: rgba(252, 238, 10, 0.4);
+    
+    --cp-cyan: #00f0ff;
+    --cp-cyan-dim: rgba(0, 240, 255, 0.15);
+
+    --cp-red: #ff003c;
+    --cp-red-dim: rgba(255, 0, 60, 0.2);
+
+    /* Dark Surfaces */
+    --bg-dark: #07080b;
+    --bg-card: #0e1017;
+    --bg-surface: #141722;
+    --bg-overlay: rgba(5, 6, 9, 0.96);
+
+    /* Text */
+    --text-primary: #ffffff;
+    --text-secondary: #8c97ad;
+    --text-muted: #4e566b;
+
+    /* Borders */
+    --border: #1a1e2b;
+    --border-accent: #fcee0a;
+    --border-cyan: #00f0ff;
+
+    /* Typography */
+    --font-heading: 'Barlow Condensed', sans-serif;
+    --font-ui: 'Barlow Condensed', system-ui, sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+
+    /* Players */
+    --player-0: #fcee0a;
+    --player-1: #00f0ff;
+    --player-2: #ff003c;
+    --player-3: #9d4edd;
+
+    /* Canvas */
+    --canvas-w: 960px;
+    --canvas-h: 512px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    font-family: var(--font-ui);
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* =================== CYBERPUNK.NET ACCENT HEADER =================== */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--cp-yellow);
+    box-shadow: 0 0 12px var(--cp-yellow-glow);
+    z-index: 1000;
+}
+
+/* Clean background grid pattern */
+body {
+    background: 
+        radial-gradient(circle at 50% 0%, rgba(252, 238, 10, 0.05) 0%, transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        var(--bg-dark);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* =================== SCROLLBAR =================== */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #050608; }
+::-webkit-scrollbar-thumb { background: var(--cp-yellow); }
+
+/* =================== MENU PAGE =================== */
+.menu-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 32px 16px;
+}
+
+.menu-main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 600px;
+}
+
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+/* =================== LOGO (CYBERPUNK.NET STYLE) =================== */
+.logo-section {
+    text-align: center;
+}
+
+.top-tag {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cp-yellow);
+    margin-bottom: 8px;
+}
+
+.logo-title {
+    font-family: var(--font-heading);
+    font-size: 72px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0px;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 2px 2px 0px #000, 4px 4px 0px var(--cp-yellow);
+    margin-bottom: 4px;
+}
+
+.logo-title .yellow-part {
+    color: var(--cp-yellow);
+    text-shadow: 2px 2px 0px #000, 4px 4px 0px var(--cp-cyan);
+}
+
+.logo-sub-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.logo-subtitle {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.badge-sub {
+    font-family: var(--font-heading);
+    background: var(--cp-yellow);
+    color: #000000;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    padding: 2px 8px;
+    clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+}
+
+.logo-desc {
+    color: var(--text-secondary);
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* =================== MENU CARDS =================== */
+.menu-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--cp-yellow);
+    /* Cyberpunk.net bottom-right chamfer */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+}
+
+#join-card {
+    border-left-color: var(--cp-cyan);
+}
+
+.menu-card:hover {
+    border-color: var(--cp-yellow);
+    background: #141722;
+    transform: translateX(4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(252, 238, 10, 0.05);
+}
+
+#join-card:hover {
+    border-color: var(--cp-cyan);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 240, 255, 0.05);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.card-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cp-yellow);
+    letter-spacing: 2px;
+}
+
+#join-card .card-num {
+    color: var(--cp-cyan);
+}
+
+.card-tag {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.card-body {
+    margin-bottom: 16px;
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.card-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.card-action {
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cp-yellow);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s;
+}
+
+#join-card .card-action {
+    color: var(--cp-cyan);
+}
+
+.menu-card:hover .card-action {
+    transform: translateX(6px);
+}
+
+/* =================== MENU FOOTER =================== */
+.menu-footer {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tech-specs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.spec-tag {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: #0d0f16;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+
+.footer-links {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+
+.footer-links a {
+    color: var(--cp-yellow);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* =================== GAME PAGE =================== */
+.game-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* =================== OVERLAY / MODAL =================== */
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.overlay-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--cp-yellow);
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    padding: 38px 42px;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+}
+
+.overlay-box h2 {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.overlay-status {
+    color: var(--text-secondary);
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+/* Room section */
+.room-section {
+    margin-top: 8px;
+}
+
+.room-code-label {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--cp-yellow);
+    margin-bottom: 8px;
+}
+
+.room-code-display {
+    font-family: var(--font-mono);
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: 10px;
+    color: var(--cp-yellow);
+    background: #06070a;
+    border: 1px solid #232838;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+/* Join input */
+.join-input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.room-code-input {
+    background: #06070a;
+    border: 2px solid var(--cp-cyan);
+    color: var(--cp-yellow);
+    font-family: var(--font-mono);
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    text-align: center;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    width: 260px;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    transition: all 0.2s;
+}
+
+.room-code-input:focus {
+    outline: none;
+    border-color: var(--cp-yellow);
+    box-shadow: 0 0 20px var(--cp-yellow-glow);
+    color: #ffffff;
+}
+
+.room-code-input::placeholder {
+    color: #2b3348;
+    letter-spacing: 6px;
+}
+
+/* Players list */
+.players-section {
+    margin: 22px 0;
+}
+
+.players-label {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.players-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.player-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+
+.player-chip-dot {
+    width: 8px;
+    height: 8px;
+    clip-path: polygon(2px 0, 100% 0, 100% calc(100% - 2px), calc(100% - 2px) 100%, 0 100%, 0 2px);
+}
+
+.player-chip[data-player="0"] { background: rgba(252, 238, 10, 0.1); border-color: var(--player-0); color: var(--player-0); }
+.player-chip[data-player="1"] { background: rgba(0, 240, 255, 0.1); border-color: var(--player-1); color: var(--player-1); }
+.player-chip[data-player="2"] { background: rgba(255, 0, 60, 0.1); border-color: var(--player-2); color: var(--player-2); }
+.player-chip[data-player="3"] { background: rgba(157, 78, 221, 0.1); border-color: var(--player-3); color: var(--player-3); }
+
+.player-chip-dot[data-player="0"] { background: var(--player-0); box-shadow: 0 0 6px var(--player-0); }
+.player-chip-dot[data-player="1"] { background: var(--player-1); box-shadow: 0 0 6px var(--player-1); }
+.player-chip-dot[data-player="2"] { background: var(--player-2); box-shadow: 0 0 6px var(--player-2); }
+.player-chip-dot[data-player="3"] { background: var(--player-3); box-shadow: 0 0 6px var(--player-3); }
+
+/* =================== CYBERPUNK.NET BUTTONS =================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 28px;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    text-decoration: none;
+    white-space: nowrap;
+    position: relative;
+    /* Iconic CD Projekt Red cut corner */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+
+/* Primary Yellow Button */
+.btn-primary {
+    background: var(--cp-yellow);
+    color: #000000;
+}
+
+.btn-primary:hover {
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 25px var(--cp-yellow-glow);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background: transparent;
+    color: var(--cp-yellow);
+    border: 2px solid var(--cp-yellow);
+}
+
+.btn-secondary:hover {
+    background: var(--cp-yellow);
+    color: #000000;
+    box-shadow: 0 0 20px var(--cp-yellow-glow);
+}
+
+/* Ghost Button */
+.btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+    color: #ffffff;
+    border-color: var(--cp-yellow);
+    background: rgba(252, 238, 10, 0.06);
+}
+
+.btn-sm {
+    padding: 7px 18px;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+
+.btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* =================== GAME UI HUD =================== */
+.game-ui {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+    align-items: center;
+}
+
+.game-header {
+    width: 100%;
+    max-width: calc(var(--canvas-w) + 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 2px solid var(--border);
+    background: #090a10;
+}
+
+.header-stats {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.stat-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #050608;
+    padding: 8px 18px;
+    border: 1px solid #1e2230;
+    border-left: 3px solid var(--cp-yellow);
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    min-width: 110px;
+}
+
+.stat-box:nth-child(2) {
+    border-left-color: var(--cp-cyan);
+}
+
+.stat-label {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 900;
+    font-family: var(--font-mono);
+    color: var(--cp-yellow);
+    min-width: 44px;
+}
+
+.stat-box:nth-child(2) .stat-value {
+    color: var(--cp-cyan);
+}
+
+.player-indicators {
+    display: flex;
+    gap: 8px;
+}
+
+.player-dot {
+    width: 12px;
+    height: 12px;
+    clip-path: polygon(2px 0, 100% 0, 100% calc(100% - 2px), calc(100% - 2px) 100%, 0 100%, 0 2px);
+}
+
+/* =================== CANVAS WRAPPER =================== */
+.canvas-wrapper {
+    position: relative;
+    margin: 24px auto;
+    background: #050608;
+    border: 1px solid #1c202e;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+    cursor: crosshair;
+    user-select: none;
+    width: var(--canvas-w);
+    height: var(--canvas-h);
+}
+
+/* Yellow / Cyan corner brackets around game canvas */
+.canvas-wrapper::before,
+.canvas-wrapper::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.canvas-wrapper::before {
+    top: 4px;
+    left: 4px;
+    border-top: 3px solid var(--cp-yellow);
+    border-left: 3px solid var(--cp-yellow);
+}
+
+.canvas-wrapper::after {
+    bottom: 4px;
+    right: 4px;
+    border-bottom: 3px solid var(--cp-cyan);
+    border-right: 3px solid var(--cp-cyan);
+}
+
+#game-canvas, #cursor-canvas {
+    display: block;
+    width: var(--canvas-w);
+    height: var(--canvas-h);
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#game-canvas  { z-index: 1; }
+#cursor-canvas { z-index: 2; }
+
+/* =================== ANIMATIONS =================== */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+.shake {
+    animation: shake 0.4s ease;
+}
+
+@keyframes winPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(252, 238, 10, 0.2); }
+    50%      { box-shadow: 0 0 60px var(--cp-yellow-glow); }
+}
+
+.win-glow {
+    animation: winPulse 1.2s ease-in-out 3;
+}
+
+/* Result panel actions */
+.result-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 14px;
+}
+
+/* =================== RESPONSIVE =================== */
+@media (max-width: 1020px) {
+    .canvas-wrapper {
+        width: 100vw;
+        height: calc(100vw * 512 / 960);
+        margin: 0;
+    }
+
+    #game-canvas, #cursor-canvas {
+        width: 100%;
+        height: 100%;
+    }
+
+    .game-header {
+        max-width: 100%;
+        padding: 12px 16px;
+    }
+
+    .header-left .btn { display: none; }
+}
+
+@media (max-width: 480px) {
+    .overlay-box { padding: 28px 18px; }
+    .room-code-display { font-size: 38px; letter-spacing: 6px; }
+    .logo-title { font-size: 46px; }
+    .logo-subtitle { font-size: 18px; }
+    .btn { padding: 10px 20px; font-size: 15px; }
+}

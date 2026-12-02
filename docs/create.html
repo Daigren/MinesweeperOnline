@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Create a new co-op Minesweeper game and invite up to 3 friends.">
+    <title>CREATE GAME // CYBERPUNK CO-OP</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="game-page">
+    <!-- Overlay for connection setup and game events -->
+    <div id="overlay" class="overlay">
+        <div class="overlay-box" id="overlay-box">
+            <!-- Setup phase -->
+            <div id="setup-panel">
+                <div id="overlay-icon" style="display:none;"></div>
+                <h2 id="overlay-title">CREATING GAME...</h2>
+                <p id="overlay-status" class="overlay-status">CONNECTING TO NETWORK...</p>
+
+                <div id="room-section" class="room-section" style="display:none;">
+                    <div class="room-code-label">ROOM CODE</div>
+                    <div class="room-code-display" id="room-code-display">------</div>
+                    <button class="btn btn-secondary" id="copy-btn" onclick="copyRoomCode()">
+                        <span id="copy-icon" style="display:none;"></span>COPY CODE
+                    </button>
+                    <div class="players-section" id="players-section">
+                        <div class="players-label">CONNECTED PLAYERS</div>
+                        <div class="players-list" id="players-list"></div>
+                    </div>
+                    <button class="btn btn-primary" id="start-btn" onclick="startGame()" style="display:none;">
+                        START GAME
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game over / win panels -->
+            <div id="result-panel" style="display:none;">
+                <div id="result-icon" style="display:none;"></div>
+                <h2 id="result-title">FLATLINED</h2>
+                <p id="result-subtitle" class="overlay-status"></p>
+                <div class="result-actions">
+                    <button class="btn btn-primary" id="new-game-btn" onclick="hostNewGame()">NEW GAME</button>
+                    <button class="btn btn-ghost" onclick="window.location.href='index.html'">LEAVE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game UI -->
+    <div id="game-ui" class="game-ui" style="display:none;">
+        <div class="game-header">
+            <div class="header-left">
+                <button class="btn btn-ghost btn-sm" onclick="window.location.href='index.html'">← LEAVE</button>
+            </div>
+            <div class="header-stats">
+                <div class="stat-box">
+                    <span class="stat-label">MINES</span>
+                    <span class="stat-value" id="flags-display">99</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">TIME</span>
+                    <span class="stat-value" id="timer-display">000</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="player-indicators" id="player-indicators"></div>
+            </div>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="game-canvas"></canvas>
+            <canvas id="cursor-canvas"></canvas>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/host.js"></script>
+</body>
+</html>
